@@ -77,8 +77,22 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 
 | Run | Seed | First 10% mean | Final mean | Verdict | Basis |
 |---|---|---|---|---|---|
+| BREMEN_HalfCheetah | 1 | 591.988 | 928.89 | learns | normalized 71.14 |
+| BREMEN_MountainCarContinuous | 1 | 93.431 | 93.656 | learns | normalized 101.28 |
+| COMBO_HalfCheetah | 1 | 1593.721 | 1590.243 | learns | normalized 110.52 |
+| COMBO_MountainCarContinuous | 1 | 93.373 | 93.342 | learns | normalized 101.03 |
+| MAPLE_HalfCheetah | 1 | 3619.896 | 3627.573 | learns | normalized 231.86 |
+| MAPLE_MountainCarContinuous | 1 | 94.328 | 94.279 | learns | normalized 101.78 |
+| MOBILE_HalfCheetah | 1 | 3000.927 | 3007.934 | learns | normalized 194.96 |
+| MOBILE_MountainCarContinuous | 1 | 93.945 | 93.912 | learns | normalized 101.49 |
+| MOOSE_HalfCheetah | 1 | 2171.693 | 2181.94 | learns | normalized 145.76 |
+| MOOSE_MountainCarContinuous | 1 | 94.011 | 93.925 | learns | normalized 101.5 |
+| MOPO_HalfCheetah | 1 | 1713.946 | 1714.617 | learns | normalized 117.93 |
+| MOPO_MountainCarContinuous | 1 | 94.156 | 94.067 | learns | normalized 101.61 |
+| RAMBO_HalfCheetah | 1 | 3588.2 | 3580.568 | learns | normalized 229.06 |
+| RAMBO_MountainCarContinuous | 1 | 93.872 | 93.847 | learns | normalized 101.44 |
 
-0 of 0 runs learn. Source: results/learning_check.csv
+14 of 14 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 

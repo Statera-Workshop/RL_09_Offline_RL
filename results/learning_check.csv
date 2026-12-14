@@ -1,1 +1,15 @@
 name,seed,episodes,initial,final,solved,normalized,bc_normalized,verdict,basis,wall_sec
+BREMEN_HalfCheetah,1,10,591.988,928.89,False,71.14,96.63,learns,normalized 71.14,306.0
+BREMEN_MountainCarContinuous,1,100,93.431,93.656,True,101.28,102.96,learns,normalized 101.28,210.3
+COMBO_HalfCheetah,1,10,1593.721,1590.243,False,110.52,111.16,learns,normalized 110.52,939.3
+COMBO_MountainCarContinuous,1,100,93.373,93.342,True,101.03,103.14,learns,normalized 101.03,299.6
+MAPLE_HalfCheetah,1,10,3619.896,3627.573,False,231.86,78.06,learns,normalized 231.86,939.0
+MAPLE_MountainCarContinuous,1,100,94.328,94.279,True,101.78,100.38,learns,normalized 101.78,293.2
+MOBILE_HalfCheetah,1,10,3000.927,3007.934,False,194.96,111.16,learns,normalized 194.96,822.7
+MOBILE_MountainCarContinuous,1,100,93.945,93.912,True,101.49,103.14,learns,normalized 101.49,270.6
+MOOSE_HalfCheetah,1,10,2171.693,2181.94,False,145.76,85.94,learns,normalized 145.76,767.0
+MOOSE_MountainCarContinuous,1,100,94.011,93.925,True,101.5,102.67,learns,normalized 101.5,300.9
+MOPO_HalfCheetah,1,10,1713.946,1714.617,False,117.93,111.16,learns,normalized 117.93,701.6
+MOPO_MountainCarContinuous,1,100,94.156,94.067,True,101.61,103.14,learns,normalized 101.61,223.1
+RAMBO_HalfCheetah,1,10,3588.2,3580.568,False,229.06,76.29,learns,normalized 229.06,718.8
+RAMBO_MountainCarContinuous,1,100,93.872,93.847,True,101.44,102.99,learns,normalized 101.44,218.4
