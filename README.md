@@ -36,7 +36,11 @@ Model information in this README is generated from the working-group model list 
 |---|---|---|---|---|---|
 | BCQ_HalfCheetah | 5 | 0/5 | - | 1440.036 | normalized 98.68, bc_normalized 88.37, bc_return 1265, rule_return 1468 |
 | BCQ_MountainCarContinuous | 5 | 5/5 | 99 | 95.500 | normalized 102.8, bc_normalized 102.3, bc_return 94.99, rule_return 92.05 |
-| CQL_HalfCheetah | 5 | 0/5 | - | -9.636 | normalized 15.31, bc_normalized 83.21, bc_return 1164, rule_return 1468 |
+| BREMEN_HalfCheetah | 5 | 0/5 | - | 879.262 | normalized 66.28, bc_normalized 79.26, bc_return 1101, rule_return 1468 |
+| BREMEN_MountainCarContinuous | 5 | 5/5 | 99 | 93.727 | normalized 101.3, bc_normalized 99.11, bc_return 90.93, rule_return 92.05 |
+| COMBO_HalfCheetah | 5 | 0/5 | - | 1019.135 | normalized 74.43, bc_normalized 87.88, bc_return 1254, rule_return 1468 |
+| COMBO_MountainCarContinuous | 5 | 5/5 | 99 | 93.741 | normalized 101.3, bc_normalized 102.3, bc_return 94.9, rule_return 92.05 |
+| CQL_HalfCheetah | 5 | 0/5 | - | 1110.162 | normalized 79.94, bc_normalized 83.21, bc_return 1164, rule_return 1468 |
 | CQL_MountainCarContinuous | 5 | 5/5 | 99 | 92.796 | normalized 100.6, bc_normalized 101.6, bc_return 94.05, rule_return 92.05 |
 | CRR_HalfCheetah | 5 | 0/5 | - | 1609.683 | normalized 108.2, bc_normalized 99.3, bc_return 1452, rule_return 1468 |
 | CRR_MountainCarContinuous | 5 | 5/5 | 99 | 93.460 | normalized 101.1, bc_normalized 102.9, bc_return 95.68, rule_return 92.05 |
@@ -46,12 +50,22 @@ Model information in this README is generated from the working-group model list 
 | EDAC_MountainCarContinuous | 5 | 5/5 | 99 | 94.565 | normalized 102, bc_normalized 102.8, bc_return 95.59, rule_return 92.05 |
 | IQL_HalfCheetah | 5 | 0/5 | - | 1520.534 | normalized 103.1, bc_normalized 91.59, bc_return 1319, rule_return 1468 |
 | IQL_MountainCarContinuous | 5 | 5/5 | 99 | 93.060 | normalized 100.8, bc_normalized 102.5, bc_return 95.19, rule_return 92.05 |
+| MAPLE_HalfCheetah | 5 | 0/5 | - | 3553.803 | normalized 219.8, bc_normalized 89.64, bc_return 1286, rule_return 1468 |
+| MAPLE_MountainCarContinuous | 5 | 5/5 | 99 | 94.288 | normalized 101.8, bc_normalized 97.98, bc_return 89.52, rule_return 92.05 |
 | MCQ_HalfCheetah | 5 | 0/5 | - | 1817.647 | normalized 120.1, bc_normalized 98.58, bc_return 1442, rule_return 1468 |
 | MCQ_MountainCarContinuous | 5 | 5/5 | 99 | 94.459 | normalized 101.9, bc_normalized 102.1, bc_return 94.63, rule_return 92.05 |
+| MOBILE_HalfCheetah | 5 | 0/5 | - | 3509.760 | normalized 217.3, bc_normalized 87.88, bc_return 1254, rule_return 1468 |
+| MOBILE_MountainCarContinuous | 5 | 5/5 | 99 | 94.538 | normalized 102, bc_normalized 102.3, bc_return 94.9, rule_return 92.05 |
+| MOOSE_HalfCheetah | 5 | 0/5 | - | 2423.021 | normalized 155, bc_normalized 79.96, bc_return 1123, rule_return 1468 |
+| MOOSE_MountainCarContinuous | 5 | 5/5 | 99 | 94.458 | normalized 101.9, bc_normalized 102.1, bc_return 94.7, rule_return 92.05 |
+| MOPO_HalfCheetah | 5 | 0/5 | - | 1901.487 | normalized 125, bc_normalized 87.88, bc_return 1254, rule_return 1468 |
+| MOPO_MountainCarContinuous | 5 | 5/5 | 99 | 94.214 | normalized 101.7, bc_normalized 102.3, bc_return 94.9, rule_return 92.05 |
 | PLAS_HalfCheetah | 5 | 0/5 | - | 1494.232 | normalized 101.4, bc_normalized 91.65, bc_return 1317, rule_return 1468 |
 | PLAS_MountainCarContinuous | 5 | 5/5 | 99 | 94.769 | normalized 102.2, bc_normalized 101.7, bc_return 94.17, rule_return 92.05 |
 | PRDC_HalfCheetah | 5 | 0/5 | - | 1488.449 | normalized 101.2, bc_normalized 89, bc_return 1274, rule_return 1468 |
 | PRDC_MountainCarContinuous | 5 | 5/5 | 99 | 93.368 | normalized 101, bc_normalized 102.2, bc_return 94.77, rule_return 92.05 |
+| RAMBO_HalfCheetah | 5 | 0/5 | - | 3726.180 | normalized 229.6, bc_normalized 84.31, bc_return 1185, rule_return 1468 |
+| RAMBO_MountainCarContinuous | 5 | 5/5 | 99 | 94.515 | normalized 102, bc_normalized 99.08, bc_return 90.9, rule_return 92.05 |
 
 Offline runs: `normalized` = 100 (return − random policy) / (rule policy − random policy) on the same dataset; `bc_normalized` is the behavior-cloning baseline trained on the same dataset and evaluated with the same seeds.
 

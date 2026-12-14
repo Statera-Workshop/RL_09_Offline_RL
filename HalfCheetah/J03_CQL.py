@@ -57,7 +57,7 @@ CFG = dict(
     total_steps=200000, batch_size=256, gamma=0.99, tau=0.005,
     hidden=256, data_episodes=60, noise_sigma=0.3, eval_interval=20000,
     eval_episodes=3, eval_runs=10, bc_steps=20000, lr_actor=0.0001,
-    lr_critic=0.0003, alpha_cql=5.0, n_sample=10,
+    lr_critic=0.0003, alpha_cql=0.5, n_sample=10,
 )
 
 # ======================================================================
