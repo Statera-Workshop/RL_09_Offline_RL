@@ -19,20 +19,52 @@ Model information in this README is generated from the working-group model list 
 | J07 | PLAS | J01 → policy in a VAE latent action space | [HalfCheetah](HalfCheetah/J07_PLAS.py)<br>[MountainCarContinuous](MountainCarContinuous/J07_PLAS.py) | Planned | J-07 | V30 06_08 |
 | J08 | PRDC | F10 → distance-to-dataset regularization | [HalfCheetah](HalfCheetah/J08_PRDC.py)<br>[MountainCarContinuous](MountainCarContinuous/J08_PRDC.py) | Planned | J-08 | V30 06_08 |
 | J09 | IQL (Implicit Q-Learning) | F12 → expectile regression inside the data | [HalfCheetah](HalfCheetah/J09_IQL.py)<br>[MountainCarContinuous](MountainCarContinuous/J09_IQL.py) | Planned | N-09 | V30 06_08 |
-| K01 | BREMEN | W01 → model ensemble + behavior-regularized TRPO | planned: MountainCarCont, HalfCheetah | Planned | K-09 | V30 06_09 |
-| K02 | COMBO | J03 → model rollouts + conservative regularization | planned: MountainCarCont, HalfCheetah | Planned | K-10 | V30 06_09 |
-| K03 | MAPLE | K06 → adaptive policy with a context encoder | planned: MountainCarCont, HalfCheetah | Planned | K-11 | V30 06_09 |
-| K04 | MOBILE | K06 → penalize model-Bellman inconsistency | planned: MountainCarCont, HalfCheetah | Planned | K-12 | V30 06_09 |
-| K05 | MOOSE | J01 → VAE reconstruction error for OOD detection | planned: MountainCarCont, HalfCheetah | Planned | K-13 | V30 06_09 |
-| K06 | MOPO | W01 + F12 → uncertainty-penalized reward + SAC | planned: MountainCarCont, HalfCheetah | Planned | K-14 | V30 06_09 |
-| K07 | RAMBO | K06 → adversarially trained model | planned: MountainCarCont, HalfCheetah | Planned | K-15 | V30 06_09 |
+| K01 | BREMEN | W01 → model ensemble + behavior-regularized TRPO | [HalfCheetah](HalfCheetah/K01_BREMEN.py)<br>[MountainCarContinuous](MountainCarContinuous/K01_BREMEN.py) | Planned | K-09 | V30 06_09 |
+| K02 | COMBO | J03 → model rollouts + conservative regularization | [HalfCheetah](HalfCheetah/K02_COMBO.py)<br>[MountainCarContinuous](MountainCarContinuous/K02_COMBO.py) | Planned | K-10 | V30 06_09 |
+| K03 | MAPLE | K06 → adaptive policy with a context encoder | [HalfCheetah](HalfCheetah/K03_MAPLE.py)<br>[MountainCarContinuous](MountainCarContinuous/K03_MAPLE.py) | Planned | K-11 | V30 06_09 |
+| K04 | MOBILE | K06 → penalize model-Bellman inconsistency | [HalfCheetah](HalfCheetah/K04_MOBILE.py)<br>[MountainCarContinuous](MountainCarContinuous/K04_MOBILE.py) | Planned | K-12 | V30 06_09 |
+| K05 | MOOSE | J01 → VAE reconstruction error for OOD detection | [HalfCheetah](HalfCheetah/K05_MOOSE.py)<br>[MountainCarContinuous](MountainCarContinuous/K05_MOOSE.py) | Planned | K-13 | V30 06_09 |
+| K06 | MOPO | W01 + F12 → uncertainty-penalized reward + SAC | [HalfCheetah](HalfCheetah/K06_MOPO.py)<br>[MountainCarContinuous](MountainCarContinuous/K06_MOPO.py) | Planned | K-14 | V30 06_09 |
+| K07 | RAMBO | K06 → adversarially trained model | [HalfCheetah](HalfCheetah/K07_RAMBO.py)<br>[MountainCarContinuous](MountainCarContinuous/K07_RAMBO.py) | Planned | K-15 | V30 06_09 |
 | K08 | LQR-FLM | - → local linear models + LQR | planned: MountainCarCont, InvertedPendulum | Planned | K-F_3 | V30 06_09 |
 
-9 of 17 models have code.
+16 of 17 models have code.
 
 ## Results (report seeds 10-14)
 
-No report-seed (10-14) results yet. The test procedure is in WG-RL-13 docs/PROCESS.md.
+| Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
+|---|---|---|---|---|---|
+| BCQ_HalfCheetah | 5 | 0/5 | - | 1440.036 | normalized 98.68, bc_normalized 88.37, bc_return 1265, rule_return 1468 |
+| BCQ_MountainCarContinuous | 5 | 5/5 | 99 | 95.500 | normalized 102.8, bc_normalized 102.3, bc_return 94.99, rule_return 92.05 |
+| CQL_HalfCheetah | 5 | 0/5 | - | -9.636 | normalized 15.31, bc_normalized 83.21, bc_return 1164, rule_return 1468 |
+| CQL_MountainCarContinuous | 5 | 5/5 | 99 | 92.796 | normalized 100.6, bc_normalized 101.6, bc_return 94.05, rule_return 92.05 |
+| CRR_HalfCheetah | 5 | 0/5 | - | 1609.683 | normalized 108.2, bc_normalized 99.3, bc_return 1452, rule_return 1468 |
+| CRR_MountainCarContinuous | 5 | 5/5 | 99 | 93.460 | normalized 101.1, bc_normalized 102.9, bc_return 95.68, rule_return 92.05 |
+| Discrete_BCQ_FrozenLake | 5 | 5/5 | 99 | 1.000 | normalized 100, bc_normalized 100, bc_return 1, rule_return 1 |
+| Discrete_BCQ_MountainCar | 5 | 0/5 | - | -177.092 | normalized 29.51, bc_normalized 90.01, bc_return -125.3, rule_return -117 |
+| EDAC_HalfCheetah | 5 | 0/5 | - | 1690.512 | normalized 112.9, bc_normalized 97.88, bc_return 1428, rule_return 1468 |
+| EDAC_MountainCarContinuous | 5 | 5/5 | 99 | 94.565 | normalized 102, bc_normalized 102.8, bc_return 95.59, rule_return 92.05 |
+| IQL_HalfCheetah | 5 | 0/5 | - | 1520.534 | normalized 103.1, bc_normalized 91.59, bc_return 1319, rule_return 1468 |
+| IQL_MountainCarContinuous | 5 | 5/5 | 99 | 93.060 | normalized 100.8, bc_normalized 102.5, bc_return 95.19, rule_return 92.05 |
+| MCQ_HalfCheetah | 5 | 0/5 | - | 1817.647 | normalized 120.1, bc_normalized 98.58, bc_return 1442, rule_return 1468 |
+| MCQ_MountainCarContinuous | 5 | 5/5 | 99 | 94.459 | normalized 101.9, bc_normalized 102.1, bc_return 94.63, rule_return 92.05 |
+| PLAS_HalfCheetah | 5 | 0/5 | - | 1494.232 | normalized 101.4, bc_normalized 91.65, bc_return 1317, rule_return 1468 |
+| PLAS_MountainCarContinuous | 5 | 5/5 | 99 | 94.769 | normalized 102.2, bc_normalized 101.7, bc_return 94.17, rule_return 92.05 |
+| PRDC_HalfCheetah | 5 | 0/5 | - | 1488.449 | normalized 101.2, bc_normalized 89, bc_return 1274, rule_return 1468 |
+| PRDC_MountainCarContinuous | 5 | 5/5 | 99 | 93.368 | normalized 101, bc_normalized 102.2, bc_return 94.77, rule_return 92.05 |
+
+Offline runs: `normalized` = 100 (return − random policy) / (rule policy − random policy) on the same dataset; `bc_normalized` is the behavior-cloning baseline trained on the same dataset and evaluated with the same seeds.
+
+Source: results/summary.csv; curves: results/curves/
+
+## Learning check (1 seed, about 25% of the full budget)
+
+A quick check that each model learns at all; not a benchmark result. Full tuning (seeds 0-2) and report runs (seeds 10-14) are planned for 2027.
+
+| Run | Seed | First 10% mean | Final mean | Verdict | Basis |
+|---|---|---|---|---|---|
+
+0 of 0 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -263,6 +295,192 @@ for g = 1, G do   (gradient steps on the fixed dataset)   ◀
     y ← r + γ (1 − d) V(s'; ψ)   (no action is sampled outside the dataset)   ◀
     Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
     Update the policy on − (1/|B|) Σ min(exp(β (min_i Q_i(s, a; φ_targ,i) − V(s))), w_max) log π(a | s; θ)   ◀
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K01 BREMEN
+
+Parent: W01 · Change: model ensemble + behavior-regularized TRPO
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : Gaussian policy π(a | s; θ), value network V(s; ψ), probabilistic dynamics ensemble {p_k}_{k ≤ N}   ◀
+Parameters : N, rollouts per iteration M, horizon h, trust region δ, GAE λ, value epochs   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+Initialize π by behavior cloning on D (maximize log π(a | s))   (the trust region keeps π near this start)   ◀
+for i = 1, I do   (TRPO iterations on imagined rollouts;  I = budget / (M h))   ◀
+    From M states of D roll π for h steps, one ensemble member p_k per rollout (no real environment interaction)   ◀
+    Compute advantages Â_t by GAE(γ, λ) with V(s; ψ)
+    θ ← argmax_θ E[π_θ(a | s) / π_old(a | s) Â]  s.t.  KL(π_old ‖ π_θ) ≤ δ   (conjugate gradient + line search)
+    Update V on (V(s_t; ψ) − R̂_t)² for a few epochs
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K02 COMBO
+
+Parent: J03 · Change: model rollouts + conservative regularization
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : stochastic policy π(a | s; θ), critics Q_1, Q_2, probabilistic dynamics ensemble {p_k(s', r | s, a)}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : SAC parameters + N, h, R, f + conservative weight β, sampled actions n   (no reward penalty: r̃ = r)   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps, each step in a random member p_k; add (s, a, r̃, s', d) to D_model   ◀
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    R_i ← log Σ_a exp(Q_i(s_m, a) − log q(a)) over model states s_m − mean Q_i(s_D, a_D) over dataset pairs   ◀
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)² + β R_i,  i = 1, 2   ◀
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K03 MAPLE
+
+Parent: K06 · Change: adaptive policy with a context encoder
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : context policy π(a | s, z; θ), critics Q_i(s, z, a), z = f_ψ(last k transitions), dynamics ensemble {p_k}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : MOPO parameters (N, h, R, f, λ) + context length k, context size   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps in ONE member p_k per rollout (k drawn once), z updated from the model transitions   ◀
+        r̃ ← r − λ max_k ‖σ_k(s, a)‖   (as MOPO; the policy must infer the member from z)   ◀
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K04 MOBILE
+
+Parent: K06 · Change: penalize model-Bellman inconsistency
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : stochastic policy π(a | s; θ), critics Q_1, Q_2, probabilistic dynamics ensemble {p_k(s', r | s, a)}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : SAC parameters + N, h, R, f + penalty β   (no reward penalty in the rollouts: r̃ = r)   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps, each step in a random member p_k; add (s, a, r̃, s', d) to D_model   ◀
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    for model samples: y ← y − β Std_k[r_k + γ (min_i Q_i(s'_k, a'_k; φ_targ,i) − α log π(a'_k | s'_k))]   ◀
+        (s'_k, r_k = mean prediction of member k, a'_k ~ π(· | s'_k): model-Bellman inconsistency)
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K05 MOOSE
+
+Parent: J01 · Change: VAE reconstruction error for OOD detection
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : stochastic policy π(a | s; θ), critics Q_1, Q_2, probabilistic dynamics ensemble {p_k(s', r | s, a)}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : SAC parameters + N, h, R, f + penalty λ, VAE steps V   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+Train a VAE G_ω(a | s) on D for V steps;  e(s, a) = ‖G_ω(s, a) − a‖² measures how far (s, a) is from the data   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps, each step in a random member p_k; add (s, a, r̃, s', d) to D_model   ◀
+        r̃ ← r − λ e(s, a) / mean_D e   (reconstruction error as the out-of-distribution penalty)   ◀
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K06 MOPO
+
+Parent: W01 + F12 · Change: uncertainty-penalized reward + SAC
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : stochastic policy π(a | s; θ), critics Q_1, Q_2, probabilistic dynamics ensemble {p_k(s', r | s, a)}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : SAC parameters + ensemble size N, rollout length h, period R, real fraction f, penalty λ   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps, each step in a random member p_k; add (s, a, r̃, s', d) to D_model   ◀
+        r̃ ← r − λ max_k ‖σ_k(s, a)‖   (ensemble uncertainty penalty)   ◀
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
+    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
+    every K steps: run the greedy policy in the environment (evaluation only, not stored)
+end for
+Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K07 RAMBO
+
+Parent: K06 · Change: adversarially trained model
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : stochastic policy π(a | s; θ), critics Q_1, Q_2, probabilistic dynamics ensemble {p_k(s', r | s, a)}_{k ≤ N}   ◀
+Target : Q_i(s, a; φ_targ,i),  φ_targ,i ← φ_i   (no actor target)
+Parameters : SAC parameters + N, h, R, f + adversarial weight λ_adv, period K_adv   (r̃ = r)   ◀
+Train every ensemble member on D by Gaussian maximum likelihood of (s' − s, r)   ◀
+D_model ← ∅   ◀
+for g = 1, G do   (gradient steps on the fixed dataset)   ◀
+    every R steps: from states of D roll π for h steps, each step in a random member p_k; add (s, a, r̃, s', d) to D_model   ◀
+    every K_adv steps: update the ensemble on NLL(D) + λ_adv E[A(s, a, ŝ') log p_k(ŝ' | s, a)],   ◀
+        A = r̂ + γ V(ŝ') − Q(s, a),  ŝ' ~ p_k(· | s, π(s))   (the model learns to lower the value of the policy)
+    Sample a random minibatch B = {(s, a, r, s', d)} from D
+    B ← fraction f of B from D and 1 − f from D_model   ◀
+    ã' ~ π(· | s'; θ),   y ← r + γ (1 − d) [min_i Q_i(s', ã'; φ_targ,i) − α log π(ã' | s'; θ)]
+    Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2
+    Update the actor on (1/|B|) Σ [α log π(ã | s; θ) − min_i Q_i(s, ã; φ_i)],  ã ~ π(· | s; θ)
+    Update the temperature on − log α · (log π(ã | s) + H_target)
     φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i   (critics only)
     every K steps: run the greedy policy in the environment (evaluation only, not stored)
 end for
