@@ -1,6 +1,6 @@
 # WG-RL-09 Offline_RL
 
-> Reinforcement-learning working group (Statera-Workshop) · Book:  · Environments: FrozenLake, HalfCheetah, MountainCar, MountainCarContinuous
+> Reinforcement-learning working group (Statera-Workshop) · Book:  · Environments: FrozenLake, HalfCheetah, InvertedPendulum, MountainCar, MountainCarContinuous
 
 Model-free and model-based offline RL.
 
@@ -26,9 +26,9 @@ Model information in this README is generated from the working-group model list 
 | K05 | MOOSE | J01 → VAE reconstruction error for OOD detection | [HalfCheetah](HalfCheetah/K05_MOOSE.py)<br>[MountainCarContinuous](MountainCarContinuous/K05_MOOSE.py) | Planned | K-13 | V30 06_09 |
 | K06 | MOPO | W01 + F12 → uncertainty-penalized reward + SAC | [HalfCheetah](HalfCheetah/K06_MOPO.py)<br>[MountainCarContinuous](MountainCarContinuous/K06_MOPO.py) | Planned | K-14 | V30 06_09 |
 | K07 | RAMBO | K06 → adversarially trained model | [HalfCheetah](HalfCheetah/K07_RAMBO.py)<br>[MountainCarContinuous](MountainCarContinuous/K07_RAMBO.py) | Planned | K-15 | V30 06_09 |
-| K08 | LQR-FLM | - → local linear models + LQR | planned: MountainCarCont, InvertedPendulum | Planned | K-F_3 | V30 06_09 |
+| K08 | LQR-FLM | - → local linear models + LQR | [InvertedPendulum](InvertedPendulum/K08_LQR_FLM.py)<br>[MountainCarContinuous](MountainCarContinuous/K08_LQR_FLM.py) | Planned | K-F_3 | V30 06_09 |
 
-16 of 17 models have code.
+17 of 17 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -81,6 +81,8 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | BREMEN_MountainCarContinuous | 1 | 93.431 | 93.656 | learns | normalized 101.28 |
 | COMBO_HalfCheetah | 1 | 1593.721 | 1590.243 | learns | normalized 110.52 |
 | COMBO_MountainCarContinuous | 1 | 93.373 | 93.342 | learns | normalized 101.03 |
+| LQR_FLM_InvertedPendulum | 1 | 1000.0 | 1000.0 | learns | normalized 100.0 |
+| LQR_FLM_MountainCarContinuous | 1 | 95.002 | 95.029 | learns | normalized 102.38 |
 | MAPLE_HalfCheetah | 1 | 3619.896 | 3627.573 | learns | normalized 231.86 |
 | MAPLE_MountainCarContinuous | 1 | 94.328 | 94.279 | learns | normalized 101.78 |
 | MOBILE_HalfCheetah | 1 | 3000.927 | 3007.934 | learns | normalized 194.96 |
@@ -92,7 +94,7 @@ A quick check that each model learns at all; not a benchmark result. Full tuning
 | RAMBO_HalfCheetah | 1 | 3588.2 | 3580.568 | learns | normalized 229.06 |
 | RAMBO_MountainCarContinuous | 1 | 93.872 | 93.847 | learns | normalized 101.44 |
 
-14 of 14 runs learn. Source: results/learning_check.csv
+16 of 16 runs learn. Source: results/learning_check.csv
 
 ## How to run (Windows 10, Anaconda Prompt)
 
@@ -513,6 +515,29 @@ for g = 1, G do   (gradient steps on the fixed dataset)   ◀
     every K steps: run the greedy policy in the environment (evaluation only, not stored)
 end for
 Run the final policy for the evaluation episodes; the judgment uses their mean return
+```
+
+### K08 LQR-FLM
+
+Parent: - · Change: local linear models + LQR
+
+```text
+D ← fixed dataset collected once: episodes of a random policy, a rule policy and the rule policy with noise   ◀
+    (no environment interaction is used for learning after this line)
+Input  : time-varying linear-Gaussian controller p(u_t | x_t) = N(K_t x_t + k_t, Σ_t), t < T;
+    local linear dynamics p(x_{t+1} | x_t, u_t) = N(F_t [x_t; u_t] + f_t, Σ^d_t)
+Parameters : horizon T, KL bound ε per step, prior strength n_0, locality width w, known quadratic cost l(x, u)   (I = budget / T)
+Fit a global Gaussian over (x, u, x') on all of D (the prior of every local model)   ◀
+Fit the behavior controller p_β(u | x) by linear-Gaussian regression of a on s over D;  p ← p_β   ◀
+for i = 1, I do
+    Propagate the trajectory distribution p(x_t, u_t) of the controller through the local models (Gaussian forward pass)
+    Refit F_t, f_t, Σ^d_t: weight each (s, a, s') of D by its density under p(x_t, u_t) (covariance widened by w),   ◀
+        blend the weighted Gaussian with the prior (n_0 pseudo-counts) and condition x' on (x, u)
+    Find η by bisection on log η so that Σ_t E_x[KL(p(u_t | x_t) ‖ p_β(u_t | x_t))] ≈ ε T   (anchored to the data's controller)   ◀
+        LQR backward pass on l(x, u) / η − log p_β(u | x):  K_t = −Q_uu⁻¹ Q_ux,  k_t = −Q_uu⁻¹ q_u,  Σ_t = Q_uu⁻¹
+    every K iterations: run the mean controller u_t = K_t x_t + k_t in the environment (evaluation only, not stored)
+end for
+Run the final mean controller for the evaluation episodes (step t ≥ T uses the gains of step T − 1); the judgment uses their mean return
 ```
 
 ## Sources
