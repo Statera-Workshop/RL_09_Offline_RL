@@ -50,6 +50,8 @@ Model information in this README is generated from the working-group model list 
 | EDAC_MountainCarContinuous | 5 | 5/5 | 99 | 94.565 | normalized 102, bc_normalized 102.8, bc_return 95.59, rule_return 92.05 |
 | IQL_HalfCheetah | 5 | 0/5 | - | 1520.534 | normalized 103.1, bc_normalized 91.59, bc_return 1319, rule_return 1468 |
 | IQL_MountainCarContinuous | 5 | 5/5 | 99 | 93.060 | normalized 100.8, bc_normalized 102.5, bc_return 95.19, rule_return 92.05 |
+| LQR_FLM_InvertedPendulum | 5 | 0/5 | - | 1000.000 | normalized 100, bc_normalized 100, bc_return 1000, rule_return 1000 |
+| LQR_FLM_MountainCarContinuous | 5 | 5/5 | 99 | 95.160 | normalized 102.5, bc_normalized 101.9, bc_return 94.39, rule_return 92.05 |
 | MAPLE_HalfCheetah | 5 | 0/5 | - | 3553.803 | normalized 219.8, bc_normalized 89.64, bc_return 1286, rule_return 1468 |
 | MAPLE_MountainCarContinuous | 5 | 5/5 | 99 | 94.288 | normalized 101.8, bc_normalized 97.98, bc_return 89.52, rule_return 92.05 |
 | MCQ_HalfCheetah | 5 | 0/5 | - | 1817.647 | normalized 120.1, bc_normalized 98.58, bc_return 1442, rule_return 1468 |
